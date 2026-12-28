@@ -1,76 +1,143 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Richmond Metropolitan Sheriff's Office | ER:LC Roleplay</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            tactical: {
-              dark: '#070b14',
-              navy: '#0f172a',
-              slate: '#1e293b',
-              gold: '#d4af37',
-              brass: '#b5952f',
-              accent: '#3b82f6'
-            }
-          }
-        }
-      }
-    }
-  </script>
   <style>
+    :root {
+      --bg-dark: #070b14;
+      --bg-navy: #0f172a;
+      --bg-slate: #1e293b;
+      --gold: #d4af37;
+      --gold-hover: #b5952f;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: rgba(212, 175, 55, 0.22);
+      --discord: #5865F2;
+      --danger: #ef4444;
+      --success: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background-color: #070b14;
-      color: #f1f5f9;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
     }
-    .gold-gradient {
-      background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #997a15 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+
+    a {
+      color: inherit;
+      text-decoration: none;
     }
-    .hero-bg {
-      background: radial-gradient(circle at 50% 20%, rgba(212, 175, 55, 0.12), transparent 60%),
-                  linear-gradient(to bottom, rgba(7, 11, 20, 0.85), #070b14);
-    }
-    .glass-card {
-      background: rgba(15, 23, 42, 0.75);
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(7, 11, 20, 0.92);
       backdrop-filter: blur(10px);
-      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
-    .callsign-badge {
+
+    .nav-container {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: rgba(212, 175, 55, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: var(--gold);
+      font-size: 16px;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      color: var(--gold);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a,
+    .nav-links button {
+      background: none;
+      border: none;
+      color: #cbd5e1;
+      font: inherit;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: color 0.2s;
     }
-    .callsign-badge:hover {
-      background-color: rgba(212, 175, 55, 0.25);
-      border-color: #d4af37;
+
+    .nav-links a:hover,
+    .nav-links button:hover {
+      color: var(--gold);
     }
-  </style>
-</head>
-<body class="antialiased selection:bg-tactical-gold selection:text-tactical-dark">
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
-    <div class="bg-tactical-slate border border-tactical-gold text-white px-5 py-3 rounded-lg shadow-2xl flex items-center gap-3">
-      <i class="fa-solid fa-circle-check text-tactical-gold"></i>
-      <span id="toast-msg" class="text-sm font-medium">Action completed</span>
-    </div>
-  </div>
+    .btn-discord-sm {
+      background: var(--discord) !important;
+      color: #fff !important;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
 
-  <!-- Navigation -->
-  <nav class="fixed top-0 w-full z-40 bg-tactical-dark/90 backdrop-blur-md border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-full bg-tactical-gold/10 border border-tactical-gold flex items-center justify-center">
-            <i class="fa-solid fa-shield-halved text-tactical-gold"></i>
-          </div>
-          <div class="leading-tight">
-            <span class="block text-sm
+    .btn-discord-sm:hover {
+      opacity: 0.9;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 150px 20px 90px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 20%, rgba(212, 175, 55, 0.14), transparent 60%), var(--bg-dark);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
