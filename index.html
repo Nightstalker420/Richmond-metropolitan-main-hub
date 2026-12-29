@@ -27,9 +27,10 @@
       --amber: #f59e0b;
       --radius: 12px;
       --font: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -45,6 +46,7 @@
       font-family: var(--font);
       line-height: 1.6;
       overflow-x: hidden;
+      min-height: 100vh;
     }
 
     a {
@@ -57,10 +59,14 @@
       cursor: pointer;
     }
 
+    .hidden {
+      display: none !important;
+    }
+
     /* =========================================
-       Sticky Navigation Bar
+       Sticky Navigation Bar (Main Site)
        ========================================= */
-    nav {
+    nav.site-nav {
       position: sticky;
       top: 0;
       z-index: 100;
@@ -128,7 +134,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
       font-size: 14px;
       font-weight: 600;
     }
@@ -141,11 +147,26 @@
       transition: color 0.2s ease;
       font-size: 14px;
       font-weight: 600;
+      white-space: nowrap;
     }
 
     .nav-links a:hover,
     .nav-links .nav-btn:hover {
       color: var(--gold);
+    }
+
+    .nav-btn-ia {
+      color: var(--gold) !important;
+      border: 1px solid var(--gold-dim) !important;
+      background: rgba(212, 175, 55, 0.08) !important;
+      padding: 7px 13px;
+      border-radius: 8px;
+      transition: background 0.2s ease, border-color 0.2s ease !important;
+    }
+
+    .nav-btn-ia:hover {
+      background: rgba(212, 175, 55, 0.18) !important;
+      border-color: var(--gold) !important;
     }
 
     .btn-discord-nav {
@@ -376,7 +397,7 @@
 
     .quick-chip strong {
       color: #ffffff;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: var(--mono);
       letter-spacing: 0.04em;
     }
 
@@ -646,7 +667,7 @@
     }
 
     .code-num {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: var(--mono);
       font-weight: 800;
       color: var(--gold);
     }
@@ -660,6 +681,73 @@
     .code-item.emergency span:last-child {
       color: #f87171;
       font-weight: 700;
+    }
+
+    /* =========================================
+       Internal Affairs Portal Callout Section
+       ========================================= */
+    .ia-callout {
+      background: linear-gradient(135deg, rgba(17, 28, 51, 0.96), rgba(15, 23, 42, 0.98));
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 44px 36px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), 0 0 32px rgba(212, 175, 55, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ia-callout::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.16), transparent 70%);
+      pointer-events: none;
+    }
+
+    .ia-callout-content {
+      max-width: 660px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .ia-callout-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .ia-callout h2 {
+      font-size: clamp(1.65rem, 3.2vw, 2.2rem);
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .ia-callout p {
+      color: #cbd5e1;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .ia-callout-action {
+      position: relative;
+      z-index: 1;
     }
 
     /* =========================================
@@ -696,7 +784,7 @@
       background: var(--bg-dark);
       border: 1px solid var(--gold);
       color: var(--gold);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: var(--mono);
       font-size: 14px;
       font-weight: 800;
       padding: 8px 14px;
@@ -752,6 +840,353 @@
     }
 
     /* =========================================
+       PART 2: INTERNAL AFFAIRS DASHBOARD VIEW
+       ========================================= */
+    #iaDashboardView {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-dark);
+    }
+
+    .ia-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .ia-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn-back-site {
+      background: var(--bg-slate);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-back-site:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .ia-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--gold-dim);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .ia-date {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-family: var(--mono);
+    }
+
+    .ia-layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      min-height: calc(100vh - 68px);
+    }
+
+    .ia-sidebar {
+      background: var(--bg-navy);
+      border-right: 1px solid var(--border);
+      padding: 22px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ia-sidebar-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 0 12px 10px;
+    }
+
+    .ia-nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: #cbd5e1;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+
+    .ia-nav-btn:hover {
+      background: var(--bg-slate);
+      color: #ffffff;
+    }
+
+    .ia-nav-btn.active {
+      background: rgba(212, 175, 55, 0.12);
+      border-color: var(--gold-dim);
+      color: var(--gold);
+    }
+
+    .ia-count-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      background: var(--bg-dark);
+      color: var(--text-muted);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .ia-main {
+      padding: 32px;
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .ia-panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .ia-panel-header h2 {
+      font-size: 26px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .ia-panel-header p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blue);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .kpi-card.amber { border-left-color: var(--amber); }
+    .kpi-card.green { border-left-color: var(--success); }
+    .kpi-card.red { border-left-color: var(--danger); }
+
+    .kpi-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .kpi-num {
+      font-size: 32px;
+      font-weight: 900;
+      font-family: var(--mono);
+      color: #ffffff;
+      line-height: 1;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .ia-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .ia-box h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+
+    .recent-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .recent-item:hover {
+      border-color: var(--gold-dim);
+      background: rgba(30, 41, 59, 0.55);
+    }
+
+    .recent-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .ia-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .ia-form-full {
+      grid-column: 1 / -1;
+    }
+
+    /* Status & Severity Pills */
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .sev-low { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
+    .sev-medium { background: rgba(59, 130, 246, 0.18); color: #93c5fd; }
+    .sev-high { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    .sev-critical { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+
+    .st-open { background: rgba(59, 130, 246, 0.16); color: #93c5fd; }
+    .st-inv { background: rgba(139, 92, 246, 0.18); color: #c4b5fd; }
+    .st-rev { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    .st-sus { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+    .st-unf { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+
+    /* Docket Table */
+    .docket-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .docket-input {
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--bg-navy);
+      color: #ffffff;
+      font-size: 13px;
+    }
+
+    .docket-input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    table.docket-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    table.docket-table th {
+      background: var(--bg-navy);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.docket-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      color: #e2e8f0;
+    }
+
+    table.docket-table tbody tr {
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    table.docket-table tbody tr:hover {
+      background: rgba(30, 41, 59, 0.55);
+    }
+
+    table.docket-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .mono-gold {
+      font-family: var(--mono);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    /* =========================================
        Modals
        ========================================= */
     .modal-overlay {
@@ -775,12 +1210,16 @@
       border: 1px solid var(--gold-dim);
       border-radius: 14px;
       width: 100%;
-      max-width: 530px;
+      max-width: 540px;
       max-height: 90vh;
       overflow-y: auto;
       padding: 28px;
       position: relative;
       box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-box.wide {
+      max-width: 720px;
     }
 
     .modal-box.ticket-border {
@@ -873,6 +1312,60 @@
       background: #dc2626;
     }
 
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 18px;
+      font-size: 13px;
+    }
+
+    .detail-label {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .note-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 150px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+    }
+
+    .note-item {
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: #e2e8f0;
+    }
+
+    .note-item span {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
     /* =========================================
        Toast Notification
        ========================================= */
@@ -903,18 +1396,50 @@
     /* =========================================
        Responsive Rules
        ========================================= */
-    @media (max-width: 880px) {
+    @media (max-width: 960px) {
       .nav-links {
         display: none;
       }
       .mobile-toggle {
         display: block;
       }
+      .ia-layout {
+        grid-template-columns: 1fr;
+      }
+      .ia-sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 12px 16px;
+      }
+      .ia-sidebar-label {
+        display: none;
+      }
+      .ia-nav-btn {
+        white-space: nowrap;
+        width: auto;
+      }
+      .ia-form-grid {
+        grid-template-columns: 1fr;
+      }
+      .ia-main {
+        padding: 20px 16px;
+      }
+      .ia-date {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
       .hero {
         padding: 72px 16px 60px;
       }
       .section {
         padding: 60px 16px;
+      }
+      .ia-callout {
+        padding: 28px 22px;
       }
     }
   </style>
@@ -924,483 +1449,1043 @@
   <!-- Toast Notification -->
   <div id="toast" role="status" aria-live="polite"></div>
 
-  <!-- 1. Sticky Navigation Bar -->
-  <nav>
-    <div class="nav-container">
-      <a href="#home" class="brand">
-        <div class="brand-emblem" aria-hidden="true">RM</div>
-        <div class="brand-text">
-          <span class="brand-title">Richmond Metropolitan</span>
-          <span class="brand-sub">ER:LC Roleplay Hub</span>
+  <!-- =========================================================
+       PART 1: MAIN COMMUNITY WEBSITE VIEW (#mainSiteView)
+       ========================================================= -->
+  <div id="mainSiteView">
+    <!-- 1. Sticky Navigation Bar -->
+    <nav class="site-nav">
+      <div class="nav-container">
+        <a href="#home" class="brand">
+          <div class="brand-emblem" aria-hidden="true">RM</div>
+          <div class="brand-text">
+            <span class="brand-title">Richmond Metropolitan</span>
+            <span class="brand-sub">ER:LC Roleplay Hub</span>
+          </div>
+        </a>
+
+        <div class="nav-links">
+          <a href="#departments">Departments</a>
+          <a href="#server-info">Server Info</a>
+          <a href="#rules">Rules &amp; SOP</a>
+          <a href="#staff">Staff / Command</a>
+          <button class="nav-btn nav-btn-ia" onclick="showMainOrIA('ia')">IA Portal</button>
+          <button class="nav-btn" onclick="openModal('appModal')">Applications</button>
+          <a href="https://discord.gg/MDGqBAf7dU" target="_blank" rel="noopener noreferrer" class="btn-discord-nav">
+            Discord Server
+          </a>
         </div>
-      </a>
 
-      <div class="nav-links">
-        <a href="#departments">Departments</a>
-        <a href="#server-info">Server Info</a>
-        <a href="#rules">Rules &amp; SOP</a>
-        <a href="#staff">Staff / Command</a>
-        <button class="nav-btn" onclick="openModal('appModal')">Applications</button>
-        <a href="https://discord.gg/MDGqBAf7dU" target="_blank" rel="noopener noreferrer" class="btn-discord-nav">
-          Discord Server
+        <button class="mobile-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu">&#9776;</button>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="#departments" onclick="toggleMobileMenu()">Departments</a>
+        <a href="#server-info" onclick="toggleMobileMenu()">Server Info</a>
+        <a href="#rules" onclick="toggleMobileMenu()">Rules &amp; SOP</a>
+        <a href="#staff" onclick="toggleMobileMenu()">Staff / Command</a>
+        <button onclick="showMainOrIA('ia'); toggleMobileMenu();" style="color: var(--gold);">Internal Affairs Portal</button>
+        <button onclick="openModal('appModal'); toggleMobileMenu();">Applications</button>
+        <button onclick="openModal('ticketModal'); toggleMobileMenu();">Citizen Report / Ticket</button>
+        <a href="https://discord.gg/MDGqBAf7dU" target="_blank" rel="noopener noreferrer" class="btn-discord-nav" style="justify-content:center; margin-top:6px;">
+          Join Official Discord
         </a>
       </div>
+    </nav>
 
-      <button class="mobile-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu">&#9776;</button>
-    </div>
+    <!-- 2. Hero Section -->
+    <header class="hero" id="home">
+      <div class="hero-inner">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>SSU Status: <strong style="color:#10b981;">Active Session</strong></span>
+        </div>
 
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="#departments" onclick="toggleMobileMenu()">Departments</a>
-      <a href="#server-info" onclick="toggleMobileMenu()">Server Info</a>
-      <a href="#rules" onclick="toggleMobileMenu()">Rules &amp; SOP</a>
-      <a href="#staff" onclick="toggleMobileMenu()">Staff / Command</a>
-      <button onclick="openModal('appModal'); toggleMobileMenu();">Applications</button>
-      <button onclick="openModal('ticketModal'); toggleMobileMenu();">Citizen Report / Ticket</button>
-      <a href="https://discord.gg/MDGqBAf7dU" target="_blank" rel="noopener noreferrer" class="btn-discord-nav" style="justify-content:center; margin-top:6px;">
-        Join Official Discord
-      </a>
-    </div>
-  </nav>
+        <h1>Richmond Metropolitan<br /><span>Roleplay Community</span></h1>
+        <p>
+          The official hub for Emergency Response: Liberty County's realistic multi-agency roleplay community. Serious RP, active staff, structured departments, and a welcoming environment for civilians and first responders alike.
+        </p>
 
-  <!-- 2. Hero Section -->
-  <header class="hero" id="home">
-    <div class="hero-inner">
-      <div class="status-pill">
-        <span class="status-dot"></span>
-        <span>SSU Status: <strong style="color:#10b981;">Active Session</strong></span>
+        <div class="cta-group">
+          <a href="https://discord.gg/MDGqBAf7dU" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+            Join Server / Discord
+          </a>
+          <button class="btn-primary" onclick="openModal('appModal')">Apply Now</button>
+          <button class="btn-outline" onclick="openModal('ticketModal')">Submit Report</button>
+        </div>
+
+        <div class="quick-bar">
+          <button class="quick-chip" onclick="copyText('RICHMOND-RP', 'Copied ER:LC Join Code: RICHMOND-RP')" title="Click to copy ER:LC private server code">
+            <span>ER:LC Join Code: <strong id="serverCode">RICHMOND-RP</strong></span>
+            <span class="copy-tag">Copy</span>
+          </button>
+          <div class="quick-chip">
+            <span>Platform: <strong>Roblox ER:LC</strong></span>
+          </div>
+          <div class="quick-chip">
+            <span>CAD / Comms: <strong>Sonoran &amp; Discord</strong></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3. Departments / Agencies Hub -->
+    <section class="section" id="departments">
+      <div class="section-header">
+        <span class="eyebrow">Multi-Agency Network</span>
+        <h2>Departments &amp; Agencies</h2>
+        <p>Choose your career path across Richmond Metropolitan</p>
       </div>
 
-      <h1>Richmond Metropolitan<br /><span>Roleplay Community</span></h1>
-      <p>
-        The official hub for Emergency Response: Liberty County's realistic multi-agency roleplay community. Serious RP, active staff, structured departments, and a welcoming environment for civilians and first responders alike.
-      </p>
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-icon icon-leo">&#128737;</div>
+          <span class="dept-badge">Emergency Services</span>
+          <h3>Law Enforcement</h3>
+          <p>Keep the peace and protect the metro area through realistic patrol, traffic enforcement, and tactical operations.</p>
+          <ul class="dept-list">
+            <li>Sheriff's Office &amp; Police</li>
+            <li>Traffic &amp; K-9 Units</li>
+            <li>SWAT / Investigations</li>
+          </ul>
+        </div>
 
-      <div class="cta-group">
-        <a href="https://discord.gg/MDGqBAf7dU" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-          Join Server / Discord
-        </a>
-        <button class="btn-primary" onclick="openModal('appModal')">Apply Now</button>
-        <button class="btn-outline" onclick="openModal('ticketModal')">Submit Report</button>
+        <div class="card">
+          <div class="card-icon icon-fire">&#128658;</div>
+          <span class="dept-badge">Life Safety</span>
+          <h3>Fire &amp; EMS</h3>
+          <p>Respond to structure fires, vehicle extrications, hazardous materials, and critical medical emergencies.</p>
+          <ul class="dept-list">
+            <li>Fire Suppression &amp; Rescue</li>
+            <li>Paramedic &amp; EMT Units</li>
+            <li>Battalion Command</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-icon icon-dot">&#128679;</div>
+          <span class="dept-badge">Infrastructure</span>
+          <h3>DOT / Towing</h3>
+          <p>Keep Liberty County roadways clear, safe, and moving with rapid roadside assistance and towing services.</p>
+          <ul class="dept-list">
+            <li>Heavy &amp; Flatbed Towing</li>
+            <li>Traffic Control &amp; Cones</li>
+            <li>Roadway Maintenance</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-icon icon-civ">&#127961;</div>
+          <span class="dept-badge">Community Core</span>
+          <h3>Civilian Operations</h3>
+          <p>Create engaging storylines, run local businesses, and drive realistic day-to-day scenarios for all agencies.</p>
+          <ul class="dept-list">
+            <li>Business Owners &amp; Workers</li>
+            <li>News &amp; Media Crews</li>
+            <li>Organized Scenarios</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Server Info Band -->
+    <div class="section-band" id="server-info">
+      <section class="section">
+        <div class="section-header">
+          <span class="eyebrow">Live Hub Details</span>
+          <h2>Server Information</h2>
+          <p>Everything you need to connect and patrol with Richmond Metropolitan</p>
+        </div>
+
+        <div class="info-grid">
+          <div class="stat-card">
+            <div class="stat-label">Server Status</div>
+            <div class="stat-value green">Online / SSU</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Private Server Code</div>
+            <div class="stat-value gold">RICHMOND-RP</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Verification</div>
+            <div class="stat-value">Bloxlink</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Roleplay Style</div>
+            <div class="stat-value">Strict Realistic</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 5. Rules & General SOP Tabs -->
+    <section class="section" id="rules">
+      <div class="section-header">
+        <span class="eyebrow">Community Standards</span>
+        <h2>Rules &amp; General SOP</h2>
+        <p>All members are expected to read and follow these guidelines during every session</p>
       </div>
 
-      <div class="quick-bar">
-        <button class="quick-chip" onclick="copyServerCode()" title="Click to copy ER:LC private server code">
-          <span>ER:LC Join Code: <strong id="serverCode">RICHMOND-RP</strong></span>
-          <span class="copy-tag">Copy</span>
+      <div class="sop-container">
+        <div class="tab-bar" role="tablist">
+          <button class="tab-btn active" role="tab" onclick="switchSopTab('general', this)">General Rules</button>
+          <button class="tab-btn" role="tab" onclick="switchSopTab('rp', this)">Roleplay Standards</button>
+          <button class="tab-btn" role="tab" onclick="switchSopTab('comms', this)">Radio / Comms</button>
+        </div>
+
+        <div id="panel-general" class="tab-panel active">
+          <div class="policy-list">
+            <div class="policy-item">
+              <strong>1. Respect Everyone:</strong> Harassment, hate speech, slurs, or toxicity in-game or in Discord will result in immediate moderation action.
+            </div>
+            <div class="policy-item">
+              <strong>2. Follow Staff Instructions:</strong> Respect all Moderation, High Command, and Ownership decisions. If you disagree, open a ticket in Discord.
+            </div>
+            <div class="policy-item">
+              <strong>3. No Advertising or Self-Promo:</strong> Do not promote other ER:LC servers, Discords, or links without Ownership approval.
+            </div>
+            <div class="policy-item red">
+              <strong>4. Zero Tolerance for Exploits:</strong> Hacking, glitching, or exploiting game mechanics results in a permanent ban with no appeal.
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-rp" class="tab-panel">
+          <div class="policy-list">
+            <div class="policy-item green">
+              <strong>Value Your Life (NVL):</strong> Act realistically in dangerous situations. If outnumbered or held at gunpoint, comply with demands.
+            </div>
+            <div class="policy-item blue">
+              <strong>No RDM / VDM:</strong> Random Deathmatch and Vehicle Deathmatch are strictly prohibited. Every action must have valid RP initiation.
+            </div>
+            <div class="policy-item">
+              <strong>Realistic Driving:</strong> Follow traffic laws, avoid Unrealistic Off-Roading (FailRP), and roleplay vehicle damage after serious collisions.
+            </div>
+            <div class="policy-item">
+              <strong>No Combat Logging:</strong> Leaving the game to avoid arrest, citation, or an active scene is strictly forbidden.
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-comms" class="tab-panel">
+          <div class="policy-list">
+            <div class="policy-item">
+              <strong>Clear &amp; Concise Traffic:</strong> Keep radio comms short. State your callsign, status, and location. Do not talk over emergency traffic.
+            </div>
+            <div class="policy-item blue">
+              <strong>Priority Hold:</strong> When a 10-99 or 10-80 is called, all non-essential radio chatter must pause until the channel is cleared.
+            </div>
+          </div>
+          <div class="code-grid">
+            <div class="code-item"><span class="code-num">10-4</span><span>Acknowledged</span></div>
+            <div class="code-item"><span class="code-num">10-7</span><span>Out of Service</span></div>
+            <div class="code-item"><span class="code-num">10-8</span><span>In Service</span></div>
+            <div class="code-item"><span class="code-num">10-20</span><span>Location</span></div>
+            <div class="code-item"><span class="code-num">10-23</span><span>Arrived on Scene</span></div>
+            <div class="code-item"><span class="code-num">10-32</span><span>Backup Needed</span></div>
+            <div class="code-item"><span class="code-num">10-80</span><span>Pursuit Active</span></div>
+            <div class="code-item emergency"><span class="code-num">10-99</span><span>Emergency / Panic</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Internal Affairs Portal Callout Section -->
+    <section class="section" id="internal-affairs" style="padding-top: 20px;">
+      <div class="ia-callout">
+        <div class="ia-callout-content">
+          <div class="ia-callout-eyebrow">&#128274; Office of Professional Standards</div>
+          <h2>Internal Affairs Portal</h2>
+          <p>
+            Authorized investigators and command staff can access the dedicated Internal Affairs Case Management Dashboard to file misconduct cases, review the active docket, log investigative notes, update statuses, and export Discohook-ready Discord embeds.
+          </p>
+        </div>
+        <div class="ia-callout-action">
+          <button class="btn-primary" onclick="showMainOrIA('ia')">
+            Enter IA Dashboard &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. High Command / Ownership Team -->
+    <div class="section-band" id="staff">
+      <section class="section">
+        <div class="section-header">
+          <span class="eyebrow">Leadership &amp; Oversight</span>
+          <h2>High Command &amp; Ownership</h2>
+          <p>Dedicated leadership keeping Richmond Metropolitan professional and fair</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card roster-card">
+            <div>
+              <span class="rank-tag">Community Founder</span>
+              <h3>Chief of Operations</h3>
+              <p>Overall administration, partnerships &amp; community direction.</p>
+            </div>
+            <div class="callsign-badge">CMD-01</div>
+          </div>
+
+          <div class="card roster-card">
+            <div>
+              <span class="rank-tag">Executive Director</span>
+              <h3>Deputy Director</h3>
+              <p>Department oversight, staffing &amp; session standards.</p>
+            </div>
+            <div class="callsign-badge">CMD-02</div>
+          </div>
+
+          <div class="card roster-card">
+            <div>
+              <span class="rank-tag">Professional Standards</span>
+              <h3>IA Commander</h3>
+              <p>Internal investigations, accountability &amp; case review.</p>
+            </div>
+            <div class="callsign-badge">IA-01</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 8. Footer -->
+    <footer>
+      <div class="footer-inner">
+        <p>&copy; 2026 Richmond Metropolitan ER:LC Community. All rights reserved.</p>
+        <div class="footer-links">
+          <button onclick="showMainOrIA('ia')" style="color: var(--gold);">IA Portal</button>
+          <button onclick="openModal('appModal')">Applications</button>
+          <button onclick="openModal('ticketModal')">Ticket / Report</button>
+          <a href="https://discord.gg/MDGqBAf7dU" target="_blank" rel="noopener noreferrer">Discord</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       PART 2: INTERNAL AFFAIRS DASHBOARD VIEW (#iaDashboardView)
+       ========================================================= -->
+  <div id="iaDashboardView" class="hidden">
+    <!-- Top Bar -->
+    <header class="ia-topbar">
+      <div class="ia-topbar-left">
+        <button class="btn-back-site" onclick="showMainOrIA('main')">
+          &larr; Back to Main Site
         </button>
-        <div class="quick-chip">
-          <span>Platform: <strong>Roblox ER:LC</strong></span>
-        </div>
-        <div class="quick-chip">
-          <span>CAD / Comms: <strong>Sonoran &amp; Discord</strong></span>
-        </div>
+        <div class="ia-badge">Office of Professional Standards</div>
       </div>
+      <div class="ia-date" id="iaCurrentDate"></div>
+    </header>
+
+    <div class="ia-layout">
+      <!-- Sidebar Navigation -->
+      <aside class="ia-sidebar">
+        <div class="ia-sidebar-label">IA Workspace</div>
+        <button class="ia-nav-btn active" data-ia-tab="overview" onclick="switchIaTab('overview')">
+          <span>Case Overview</span>
+        </button>
+        <button class="ia-nav-btn" data-ia-tab="file" onclick="switchIaTab('file')">
+          <span>File New Case</span>
+        </button>
+        <button class="ia-nav-btn" data-ia-tab="docket" onclick="switchIaTab('docket')">
+          <span>Active Docket</span>
+          <span class="ia-count-pill" id="iaSidebarCount">0</span>
+        </button>
+      </aside>
+
+      <!-- Main IA Content -->
+      <main class="ia-main">
+        <!-- TAB: Case Overview -->
+        <section id="ia-tab-overview">
+          <div class="ia-panel-header">
+            <div>
+              <h2>Case Overview</h2>
+              <p>Live KPI metrics and recent filings for Richmond Metropolitan IA.</p>
+            </div>
+            <button class="btn-primary" onclick="switchIaTab('file')">+ File New Case</button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-title">Active Cases</div>
+              <div class="kpi-num" id="kpiActive">0</div>
+              <div class="kpi-sub">Open &amp; Under Investigation</div>
+            </div>
+            <div class="kpi-card amber">
+              <div class="kpi-title">Pending Review</div>
+              <div class="kpi-num" id="kpiPending" style="color: var(--amber);">0</div>
+              <div class="kpi-sub">Awaiting Command Decision</div>
+            </div>
+            <div class="kpi-card green">
+              <div class="kpi-title">Closed / Resolved</div>
+              <div class="kpi-num" id="kpiClosed" style="color: var(--success);">0</div>
+              <div class="kpi-sub">Sustained or Unfounded</div>
+            </div>
+            <div class="kpi-card red">
+              <div class="kpi-title">High Priority</div>
+              <div class="kpi-num" id="kpiHigh" style="color: var(--danger);">0</div>
+              <div class="kpi-sub">High &amp; Critical Severity</div>
+            </div>
+          </div>
+
+          <div class="ia-box">
+            <h3>Recent Cases</h3>
+            <div id="iaRecentList"></div>
+          </div>
+        </section>
+
+        <!-- TAB: File New Case -->
+        <section id="ia-tab-file" class="hidden">
+          <div class="ia-panel-header">
+            <div>
+              <h2>File New IA Case</h2>
+              <p>Submit a formal case report into the persistent Office of Professional Standards docket.</p>
+            </div>
+          </div>
+
+          <form id="iaCaseForm" class="ia-box" onsubmit="handleIaSubmit(event)">
+            <div class="ia-form-grid">
+              <div class="form-group">
+                <label>Case ID (Auto-Generated)</label>
+                <input type="text" id="iaCaseId" readonly style="font-family: var(--mono); color: var(--gold); font-weight: 800;" />
+              </div>
+              <div class="form-group">
+                <label>Complainant Name / Discord *</label>
+                <input type="text" id="iaComplainant" required placeholder="e.g., Sgt. M. Davis / @mdavis" />
+              </div>
+              <div class="form-group">
+                <label>Accused Name &amp; Badge *</label>
+                <input type="text" id="iaAccused" required placeholder="e.g., Ofc. J. Hayes #214" />
+              </div>
+              <div class="form-group">
+                <label>Department *</label>
+                <select id="iaDepartment" required>
+                  <option value="Law Enforcement">Law Enforcement</option>
+                  <option value="Fire & EMS">Fire &amp; EMS</option>
+                  <option value="DOT / Towing">DOT / Towing</option>
+                  <option value="Civilian Operations">Civilian Operations</option>
+                  <option value="Staff / Moderation">Staff / Moderation</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Allegation Category *</label>
+                <select id="iaCategory" required>
+                  <option value="Excessive Force">Excessive Force</option>
+                  <option value="Abuse of Authority">Abuse of Authority</option>
+                  <option value="Conduct Unbecoming">Conduct Unbecoming</option>
+                  <option value="SOP / Policy Violation">SOP / Policy Violation</option>
+                  <option value="Insubordination">Insubordination</option>
+                  <option value="FailRP / NVL">FailRP / NVL</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Severity Level *</label>
+                <select id="iaSeverity" required>
+                  <option value="Low">Low</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="High">High</option>
+                  <option value="Critical">Critical</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Recommended Action</label>
+                <select id="iaAction">
+                  <option value="Pending Investigation">Pending Investigation</option>
+                  <option value="Verbal Warning">Verbal Warning</option>
+                  <option value="Written Reprimand">Written Reprimand</option>
+                  <option value="Suspension">Suspension</option>
+                  <option value="Demotion">Demotion</option>
+                  <option value="Termination / Blacklist">Termination / Blacklist</option>
+                  <option value="No Action">No Action</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Evidence URL</label>
+                <input type="url" id="iaEvidence" placeholder="https://medal.tv/..." />
+              </div>
+              <div class="form-group ia-form-full">
+                <label>Witnesses &amp; Incident Summary *</label>
+                <textarea id="iaSummary" rows="4" required placeholder="Describe what happened objectively, including location, time, and any witnesses..."></textarea>
+              </div>
+            </div>
+            <div class="btn-row" style="justify-content: flex-end;">
+              <button type="button" class="btn-outline" onclick="resetIaForm()">Clear Form</button>
+              <button type="submit" class="btn-primary">Submit Case to Docket</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- TAB: Active Docket -->
+        <section id="ia-tab-docket" class="hidden">
+          <div class="ia-panel-header">
+            <div>
+              <h2>Active Docket</h2>
+              <p>Click any row to view full details, update status, log notes, or export to Discord.</p>
+            </div>
+            <div class="docket-controls">
+              <input type="text" id="iaSearchInput" class="docket-input" placeholder="Search ID, accused, dept..." oninput="renderDocket()" />
+              <select id="iaStatusFilter" class="docket-input" onchange="renderDocket()">
+                <option value="ALL">All Statuses</option>
+                <option value="Open">Open</option>
+                <option value="Under Investigation">Under Investigation</option>
+                <option value="Pending Review">Pending Review</option>
+                <option value="Closed - Sustained">Closed - Sustained</option>
+                <option value="Closed - Unfounded">Closed - Unfounded</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="docket-table">
+              <thead>
+                <tr>
+                  <th>Case ID</th>
+                  <th>Accused</th>
+                  <th>Department</th>
+                  <th>Allegation</th>
+                  <th>Severity</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="iaDocketBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
     </div>
-  </header>
-
-  <!-- 3. Departments / Agencies Hub -->
-  <section class="section" id="departments">
-    <div class="section-header">
-      <span class="eyebrow">Multi-Agency Network</span>
-      <h2>Departments &amp; Agencies</h2>
-      <p>Choose your career path across Richmond Metropolitan</p>
-    </div>
-
-    <div class="grid-4">
-      <div class="card">
-        <div class="card-icon icon-leo">&#128737;</div>
-        <span class="dept-badge">Emergency Services</span>
-        <h3>Law Enforcement</h3>
-        <p>Keep the peace and protect the metro area through realistic patrol, traffic enforcement, and tactical operations.</p>
-        <ul class="dept-list">
-          <li>Sheriff's Office &amp; Police</li>
-          <li>Traffic &amp; K-9 Units</li>
-          <li>SWAT / Investigations</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <div class="card-icon icon-fire">&#128658;</div>
-        <span class="dept-badge">Life Safety</span>
-        <h3>Fire &amp; EMS</h3>
-        <p>Respond to structure fires, vehicle extrications, hazardous materials, and critical medical emergencies.</p>
-        <ul class="dept-list">
-          <li>Fire Suppression &amp; Rescue</li>
-          <li>Paramedic &amp; EMT Units</li>
-          <li>Battalion Command</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <div class="card-icon icon-dot">&#128679;</div>
-        <span class="dept-badge">Infrastructure</span>
-        <h3>DOT / Towing</h3>
-        <p>Keep Liberty County roadways clear, safe, and moving with rapid roadside assistance and towing services.</p>
-        <ul class="dept-list">
-          <li>Heavy &amp; Flatbed Towing</li>
-          <li>Traffic Control &amp; Cones</li>
-          <li>Roadway Maintenance</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <div class="card-icon icon-civ">&#127961;</div>
-        <span class="dept-badge">Community Core</span>
-        <h3>Civilian Operations</h3>
-        <p>Create engaging storylines, run local businesses, and drive realistic day-to-day scenarios for all agencies.</p>
-        <ul class="dept-list">
-          <li>Business Owners &amp; Workers</li>
-          <li>News &amp; Media Crews</li>
-          <li>Organized Scenarios</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Server Info Band -->
-  <div class="section-band" id="server-info">
-    <section class="section">
-      <div class="section-header">
-        <span class="eyebrow">Live Hub Details</span>
-        <h2>Server Information</h2>
-        <p>Everything you need to connect and patrol with Richmond Metropolitan</p>
-      </div>
-
-      <div class="info-grid">
-        <div class="stat-card">
-          <div class="stat-label">Server Status</div>
-          <div class="stat-value green">Online / SSU</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Private Server Code</div>
-          <div class="stat-value gold">RICHMOND-RP</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Verification</div>
-          <div class="stat-value">Bloxlink</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Roleplay Style</div>
-          <div class="stat-value">Strict Realistic</div>
-        </div>
-      </div>
-    </section>
   </div>
 
-  <!-- 4. Community Rules & General SOP Tabs -->
-  <section class="section" id="rules">
-    <div class="section-header">
-      <span class="eyebrow">Community Standards</span>
-      <h2>Rules &amp; General SOP</h2>
-      <p>All members are expected to read and follow these guidelines during every session</p>
-    </div>
-
-    <div class="sop-container">
-      <div class="tab-bar" role="tablist">
-        <button class="tab-btn active" role="tab" onclick="switchTab('general', this)">General Rules</button>
-        <button class="tab-btn" role="tab" onclick="switchTab('rp', this)">Roleplay Standards</button>
-        <button class="tab-btn" role="tab" onclick="switchTab('comms', this)">Radio / Comms</button>
-      </div>
-
-      <!-- General Rules Panel -->
-      <div id="panel-general" class="tab-panel active">
-        <div class="policy-list">
-          <div class="policy-item">
-            <strong>1. Respect Everyone:</strong> Harassment, hate speech, slurs, or toxicity in-game or in Discord will result in immediate moderation action.
-          </div>
-          <div class="policy-item">
-            <strong>2. Follow Staff Instructions:</strong> Respect all Moderation, High Command, and Ownership decisions. If you disagree, open a ticket in Discord.
-          </div>
-          <div class="policy-item">
-            <strong>3. No Advertising or Self-Promo:</strong> Do not promote other ER:LC servers, Discords, or links without Ownership approval.
-          </div>
-          <div class="policy-item red">
-            <strong>4. Zero Tolerance for Exploits:</strong> Hacking, glitching, or exploiting game mechanics results in a permanent ban with no appeal.
-          </div>
-        </div>
-      </div>
-
-      <!-- Roleplay Standards Panel -->
-      <div id="panel-rp" class="tab-panel">
-        <div class="policy-list">
-          <div class="policy-item green">
-            <strong>Value Your Life (NVL):</strong> Act realistically in dangerous situations. If outnumbered or held at gunpoint, comply with demands.
-          </div>
-          <div class="policy-item blue">
-            <strong>No RDM / VDM:</strong> Random Deathmatch and Vehicle Deathmatch are strictly prohibited. Every action must have valid RP initiation.
-          </div>
-          <div class="policy-item">
-            <strong>Realistic Driving:</strong> Follow traffic laws, avoid Unrealistic Off-Roading (FailRP), and roleplay vehicle damage after serious collisions.
-          </div>
-          <div class="policy-item">
-            <strong>No Combat Logging:</strong> Leaving the game to avoid arrest, citation, or an active scene is strictly forbidden.
-          </div>
-        </div>
-      </div>
-
-      <!-- Radio / Comms Panel -->
-      <div id="panel-comms" class="tab-panel">
-        <div class="policy-list">
-          <div class="policy-item">
-            <strong>Clear &amp; Concise Traffic:</strong> Keep radio comms short. State your callsign, status, and location. Do not talk over emergency traffic.
-          </div>
-          <div class="policy-item blue">
-            <strong>Priority Hold:</strong> When a 10-99 or 10-80 is called, all non-essential radio chatter must pause until the channel is cleared.
-          </div>
-        </div>
-        <div class="code-grid">
-          <div class="code-item"><span class="code-num">10-4</span><span>Acknowledged</span></div>
-          <div class="code-item"><span class="code-num">10-7</span><span>Out of Service</span></div>
-          <div class="code-item"><span class="code-num">10-8</span><span>In Service</span></div>
-          <div class="code-item"><span class="code-num">10-20</span><span>Location</span></div>
-          <div class="code-item"><span class="code-num">10-23</span><span>Arrived on Scene</span></div>
-          <div class="code-item"><span class="code-num">10-32</span><span>Backup Needed</span></div>
-          <div class="code-item"><span class="code-num">10-80</span><span>Pursuit Active</span></div>
-          <div class="code-item emergency"><span class="code-num">10-99</span><span>Emergency / Help!</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. High Command / Ownership Team -->
-  <div class="section-band" id="staff">
-    <section class="section">
-      <div class="section-header">
-        <span class="eyebrow">Leadership Team</span>
-        <h2>Ownership &amp; High Command</h2>
-        <p>Click any callsign / ID badge to edit it live</p>
-      </div>
-
-      <div class="grid-3">
-        <div class="card roster-card">
-          <div>
-            <span class="rank-tag">Founder / Owner</span>
-            <h3>GhostDom420</h3>
-            <p>Community Ownership</p>
-          </div>
-          <button class="callsign-badge" onclick="editBadge(this)" title="Click to edit badge">OWN-01</button>
-        </div>
-
-        <div class="card roster-card">
-          <div>
-            <span class="rank-tag">Co-Owner / Director</span>
-            <h3>Vacant / Recruiting</h3>
-            <p>Operations Management</p>
-          </div>
-          <button class="callsign-badge" onclick="editBadge(this)" title="Click to edit badge">DIR-01</button>
-        </div>
-
-        <div class="card roster-card">
-          <div>
-            <span class="rank-tag">Head Administrator</span>
-            <h3>Staff Team</h3>
-            <p>Moderation &amp; Appeals</p>
-          </div>
-          <button class="callsign-badge" onclick="editBadge(this)" title="Click to edit badge">ADM-01</button>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- 7. Footer -->
-  <footer>
-    <div class="footer-inner">
-      <span>&copy; 2026 Richmond Metropolitan ER:LC Roleplay Community. All rights reserved.</span>
-      <div class="footer-links">
-        <button onclick="openModal('appModal')">Applications</button>
-        <button onclick="openModal('ticketModal')">Citizen Report / Ticket</button>
-        <a href="https://discord.gg/MDGqBAf7dU" target="_blank" rel="noopener noreferrer" style="color:var(--gold);">Official Discord</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- 6A. Staff / Whitelist Application Modal -->
-  <div id="appModal" class="modal-overlay" onclick="handleOverlayClick(event, 'appModal')">
+  <!-- =========================================================
+       MODALS: Applications, Citizen Report, and IA Case Detail
+       ========================================================= -->
+  <!-- Applications Modal -->
+  <div class="modal-overlay" id="appModal" onclick="handleOverlayClick(event, 'appModal')">
     <div class="modal-box">
-      <button class="modal-close" onclick="closeModal('appModal')" aria-label="Close modal">&times;</button>
-      <h3>Staff &amp; Whitelist Application</h3>
-      <p class="modal-desc">Apply for Staff, Law Enforcement, Fire &amp; EMS, or DOT whitelist access.</p>
-
-      <form onsubmit="submitForm(event, 'appModal', 'Application received! Please check Discord for review updates.')">
+      <button class="modal-close" onclick="closeModal('appModal')">&times;</button>
+      <h3>Department Applications</h3>
+      <p class="modal-desc">Select your desired department and submit your interest. Official interviews are completed in Discord.</p>
+      <form onsubmit="submitSimpleForm(event, 'appModal', 'Application received! Please check Discord to complete your interview.')">
         <div class="form-group">
-          <label for="app-user">Discord &amp; Roblox Username</label>
-          <input id="app-user" type="text" required placeholder="e.g., GhostDom420" />
+          <label>Roblox Username *</label>
+          <input type="text" required placeholder="Your Roblox username" />
         </div>
-
         <div class="form-group">
-          <label for="app-dept">Application Type</label>
-          <select id="app-dept" required>
-            <option value="staff">Staff / Moderation Team</option>
-            <option value="leo">Law Enforcement (Sheriff's Office / Police)</option>
-            <option value="fire">Fire &amp; EMS</option>
-            <option value="dot">DOT / Towing</option>
-            <option value="civ">Verified Civilian</option>
+          <label>Discord Username *</label>
+          <input type="text" required placeholder="e.g., username" />
+        </div>
+        <div class="form-group">
+          <label>Department *</label>
+          <select required>
+            <option value="Law Enforcement">Law Enforcement</option>
+            <option value="Fire & EMS">Fire &amp; EMS</option>
+            <option value="DOT / Towing">DOT / Towing</option>
+            <option value="Civilian Operations">Civilian Operations</option>
           </select>
         </div>
-
         <div class="form-group">
-          <label for="app-exp">Prior ER:LC Experience</label>
-          <textarea id="app-exp" rows="3" required placeholder="Tell us about your previous roleplay servers or departments..."></textarea>
+          <label>Why do you want to join? *</label>
+          <textarea rows="3" required placeholder="Brief summary of your RP experience..."></textarea>
         </div>
-
-        <div class="form-group">
-          <label for="app-why">Why do you want to join Richmond Metropolitan?</label>
-          <textarea id="app-why" rows="3" required placeholder="Answer in complete sentences..."></textarea>
-        </div>
-
-        <button type="submit" class="btn-primary" style="width:100%;">Submit Application</button>
+        <button type="submit" class="btn-primary" style="width: 100%;">Submit Application</button>
       </form>
     </div>
   </div>
 
-  <!-- 6B. Citizen Report / Ticket Modal -->
-  <div id="ticketModal" class="modal-overlay" onclick="handleOverlayClick(event, 'ticketModal')">
+  <!-- Citizen Report / Ticket Modal -->
+  <div class="modal-overlay" id="ticketModal" onclick="handleOverlayClick(event, 'ticketModal')">
     <div class="modal-box ticket-border">
-      <button class="modal-close" onclick="closeModal('ticketModal')" aria-label="Close modal">&times;</button>
+      <button class="modal-close" onclick="closeModal('ticketModal')">&times;</button>
       <h3>Citizen Report / Ticket</h3>
-      <p class="modal-desc">Report a rule violation, submit a player complaint, or send staff feedback.</p>
-
-      <form onsubmit="submitForm(event, 'ticketModal', 'Ticket submitted! Moderation will review your report shortly.')">
+      <p class="modal-desc">Report rule violations, officer misconduct, or request staff assistance.</p>
+      <form onsubmit="submitSimpleForm(event, 'ticketModal', 'Report submitted! Staff or IA will review it shortly.')">
         <div class="form-group">
-          <label for="tkt-type">Ticket Category</label>
-          <select id="tkt-type" required>
-            <option value="player">Player Rule Violation (RDM / VDM / FailRP)</option>
-            <option value="staff">Staff / Department Complaint</option>
-            <option value="bug">Server Bug / Suggestion</option>
-            <option value="appeal">Ban / Warning Appeal</option>
+          <label>Your Discord / Roblox Name *</label>
+          <input type="text" required placeholder="How should we contact you?" />
+        </div>
+        <div class="form-group">
+          <label>Report Type *</label>
+          <select required>
+            <option value="Staff / Player Report">Staff / Player Report</option>
+            <option value="Internal Affairs Complaint">Internal Affairs Complaint</option>
+            <option value="Bug / Technical Issue">Bug / Technical Issue</option>
+            <option value="Ban Appeal">Ban Appeal</option>
           </select>
         </div>
-
         <div class="form-group">
-          <label for="tkt-target">Reported User / Callsign</label>
-          <input id="tkt-target" type="text" required placeholder="Username or callsign (or N/A)" />
+          <label>Details &amp; Evidence Link *</label>
+          <textarea rows="4" required placeholder="Describe the incident and include any clip/screenshot links..."></textarea>
         </div>
-
-        <div class="form-group">
-          <label for="tkt-details">Incident Details &amp; Proof Link</label>
-          <textarea id="tkt-details" rows="4" required placeholder="Include date/time, what happened, and any video clip or screenshot links..."></textarea>
-        </div>
-
-        <button type="submit" class="btn-submit-ticket">Submit Ticket</button>
+        <button type="submit" class="btn-submit-ticket">Submit Report</button>
       </form>
     </div>
   </div>
 
-  <!-- Interactive JavaScript -->
-  <script>
-    var toastTimer;
+  <!-- IA Case Detail Modal -->
+  <div class="modal-overlay" id="iaDetailModal" onclick="handleOverlayClick(event, 'iaDetailModal')">
+    <div class="modal-box wide">
+      <button class="modal-close" onclick="closeModal('iaDetailModal')">&times;</button>
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px; flex-wrap:wrap;">
+        <span class="mono-gold" id="dCaseId" style="font-size:16px;"></span>
+        <span class="pill" id="dSeverity"></span>
+        <span class="pill" id="dStatusPill"></span>
+      </div>
+      <h3 id="dAccused" style="margin-bottom:14px;"></h3>
 
-    function showToast(message) {
-      var toast = document.getElementById('toast');
-      toast.textContent = message;
+      <div class="detail-grid">
+        <div><div class="detail-label">Department</div><div id="dDepartment"></div></div>
+        <div><div class="detail-label">Complainant</div><div id="dComplainant"></div></div>
+        <div><div class="detail-label">Allegation</div><div id="dCategory" style="color:var(--gold); font-weight:700;"></div></div>
+        <div><div class="detail-label">Recommended Action</div><div id="dAction"></div></div>
+        <div style="grid-column: 1 / -1;"><div class="detail-label">Evidence URL</div><div id="dEvidence" style="word-break:break-all; color:#93c5fd;"></div></div>
+      </div>
+
+      <div class="form-group">
+        <label>Witnesses &amp; Incident Summary</label>
+        <div id="dSummary" style="background:var(--bg-dark); border:1px solid var(--border); border-radius:8px; padding:12px; font-size:13px; color:#e2e8f0; white-space:pre-line;"></div>
+      </div>
+
+      <div class="form-group">
+        <label>Update Case Status</label>
+        <select id="dStatusSelect" onchange="updateIaCaseStatus()">
+          <option value="Open">Open</option>
+          <option value="Under Investigation">Under Investigation</option>
+          <option value="Pending Review">Pending Review</option>
+          <option value="Closed - Sustained">Closed - Sustained</option>
+          <option value="Closed - Unfounded">Closed - Unfounded</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Investigative Notes</label>
+        <div class="note-list" id="dNotesList"></div>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="dNewNote" placeholder="Add an investigative note..." />
+          <button type="button" class="btn-primary" style="padding:10px 16px; white-space:nowrap;" onclick="addIaNote()">Add Note</button>
+        </div>
+      </div>
+
+      <div class="btn-row" style="justify-content:space-between; border-top:1px solid var(--border); padding-top:16px;">
+        <button type="button" class="btn-outline" style="border-color:rgba(239,68,68,0.45); color:#fca5a5;" onclick="deleteIaCase()">Delete Case</button>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="btn-secondary" style="padding:10px 16px; font-size:13px;" onclick="copyDiscordSummary()">Copy Discord Summary</button>
+          <button type="button" class="btn-outline" style="padding:10px 16px; font-size:13px;" onclick="copyEmbedJson()">Copy Embed JSON</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT LOGIC
+       ========================================================= -->
+  <script>
+    const IA_STORAGE_KEY = 'rm_ia_cases_v1';
+    let iaCases = [];
+    let activeCaseId = null;
+
+    const SAMPLE_CASES = [
+      {
+        id: 'IA-2026-4102',
+        accused: 'Ofc. D. Hayes #308',
+        department: 'Law Enforcement',
+        complainant: 'Sgt. R. Brooks (@rbrooks)',
+        category: 'Excessive Force',
+        severity: 'High',
+        action: 'Suspension',
+        evidence: 'https://medal.tv/clips/richmond-ia-4102',
+        summary: 'Deployed taser twice during a compliant felony traffic stop near River City Bridge. Witness: Dep. K. Miller confirmed suspect hands were raised.',
+        status: 'Under Investigation',
+        notes: [
+          { time: '12/28/2026, 2:15 PM', text: 'Reviewed dashcam footage; requested written statement from Ofc. Hayes.' }
+        ]
+      },
+      {
+        id: 'IA-2026-4105',
+        accused: 'Tpr. L. Carter #119',
+        department: 'Law Enforcement',
+        complainant: 'Cmd. J. Vance (CMD-01)',
+        category: 'SOP / Policy Violation',
+        severity: 'Medium',
+        action: 'Written Reprimand',
+        evidence: 'https://imgur.com/a/sample-pursuit-log',
+        summary: 'Failed to follow pursuit termination criteria when speeds exceeded 110 MPH in a residential zone.',
+        status: 'Pending Review',
+        notes: [
+          { time: '12/29/2026, 10:05 AM', text: 'Investigation complete. Forwarded to IA Commander for final sign-off.' }
+        ]
+      },
+      {
+        id: 'IA-2026-4098',
+        accused: 'FF. S. Ortiz #042',
+        department: 'Fire & EMS',
+        complainant: 'Civilian @alex_rp',
+        category: 'Conduct Unbecoming',
+        severity: 'Low',
+        action: 'No Action',
+        evidence: 'Audio Log #908',
+        summary: 'Alleged improper conduct during a medical scene. Radio and scene audio confirmed professional demeanor throughout.',
+        status: 'Closed - Unfounded',
+        notes: [
+          { time: '12/26/2026, 4:40 PM', text: 'Allegation unfounded based on audio review. Case closed.' }
+        ]
+      }
+    ];
+
+    // Toast notification
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
       toast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () {
-        toast.classList.remove('show');
-      }, 3200);
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove('show'), 2800);
     }
 
+    // Clipboard helper (execCommand for maximum compatibility)
+    function copyText(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch {
+        showToast('Could not copy to clipboard.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Mobile nav toggle
     function toggleMobileMenu() {
       document.getElementById('mobileMenu').classList.toggle('open');
     }
 
-    // One-click copy ER:LC private server join code
-    function copyServerCode() {
-      var code = document.getElementById('serverCode').textContent.trim();
-      var temp = document.createElement('textarea');
-      temp.value = code;
-      temp.style.position = 'fixed';
-      temp.style.opacity = '0';
-      document.body.appendChild(temp);
-      temp.select();
-      try {
-        document.execCommand('copy');
-        showToast('ER:LC Join Code "' + code + '" copied!');
-      } catch (err) {
-        showToast('Join Code: ' + code);
+    // Main <-> IA View switcher
+    function showMainOrIA(view) {
+      const mainView = document.getElementById('mainSiteView');
+      const iaView = document.getElementById('iaDashboardView');
+      if (view === 'ia') {
+        mainView.classList.add('hidden');
+        iaView.classList.remove('hidden');
+        switchIaTab('overview');
+      } else {
+        iaView.classList.add('hidden');
+        mainView.classList.remove('hidden');
       }
-      document.body.removeChild(temp);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Inline editor for Ownership / High Command callsign/ID badges
-    function editBadge(btn) {
-      var current = btn.textContent.trim();
-      var input = document.createElement('input');
-      input.type = 'text';
-      input.value = current;
-      input.maxLength = 10;
-      input.style.width = '92px';
-      input.style.textAlign = 'center';
-      input.style.padding = '7px 8px';
-      input.style.borderRadius = '8px';
-      input.style.border = '1px solid #e5c14d';
-      input.style.background = '#070b14';
-      input.style.color = '#d4af37';
-      input.style.fontFamily = 'monospace';
-      input.style.fontWeight = '800';
-      input.style.fontSize = '14px';
-
-      btn.replaceWith(input);
-      input.focus();
-      input.select();
-
-      function save() {
-        var nextVal = input.value.trim().toUpperCase() || current;
-        btn.textContent = nextVal;
-        input.replaceWith(btn);
-        if (nextVal !== current) {
-          showToast('Badge updated to ' + nextVal);
-        }
-      }
-
-      input.addEventListener('blur', save);
-      input.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter') {
-          input.blur();
-        } else if (e.key === 'Escape') {
-          input.value = current;
-          input.blur();
-        }
-      });
+    // Rules SOP Tabs
+    function switchSopTab(panelKey, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + panelKey).classList.add('active');
     }
 
-    // Rules & SOP tab switching
-    function switchTab(tabName, activeBtn) {
-      var panels = document.querySelectorAll('.tab-panel');
-      var buttons = document.querySelectorAll('.tab-btn');
-      for (var i = 0; i < panels.length; i++) {
-        panels[i].classList.remove('active');
-      }
-      for (var j = 0; j < buttons.length; j++) {
-        buttons[j].classList.remove('active');
-      }
-      document.getElementById('panel-' + tabName).classList.add('active');
-      activeBtn.classList.add('active');
-    }
-
-    // Modal controls
+    // Modals
     function openModal(id) {
       document.getElementById(id).classList.add('open');
-      document.body.style.overflow = 'hidden';
     }
 
     function closeModal(id) {
       document.getElementById(id).classList.remove('open');
-      document.body.style.overflow = '';
+      if (id === 'iaDetailModal') activeCaseId = null;
     }
 
     function handleOverlayClick(e, id) {
-      if (e.target.id === id) {
-        closeModal(id);
-      }
+      if (e.target.id === id) closeModal(id);
     }
 
-    function submitForm(e, modalId, msg) {
+    function submitSimpleForm(e, modalId, msg) {
       e.preventDefault();
       e.target.reset();
       closeModal(modalId);
       showToast(msg);
     }
+
+    // IA Data & Persistence
+    function loadIaCases() {
+      try {
+        const raw = localStorage.getItem(IA_STORAGE_KEY);
+        iaCases = raw ? JSON.parse(raw) : [...SAMPLE_CASES];
+        if (!raw) saveIaCases();
+      } catch {
+        iaCases = [...SAMPLE_CASES];
+      }
+    }
+
+    function saveIaCases() {
+      localStorage.setItem(IA_STORAGE_KEY, JSON.stringify(iaCases));
+      updateIaKpis();
+    }
+
+    function generateCaseId() {
+      return 'IA-2026-' + Math.floor(1000 + Math.random() * 9000);
+    }
+
+    function severityClass(sev) {
+      if (sev === 'Low') return 'sev-low';
+      if (sev === 'High') return 'sev-high';
+      if (sev === 'Critical') return 'sev-critical';
+      return 'sev-medium';
+    }
+
+    function statusClass(st) {
+      if (st === 'Under Investigation') return 'st-inv';
+      if (st === 'Pending Review') return 'st-rev';
+      if (st === 'Closed - Sustained') return 'st-sus';
+      if (st === 'Closed - Unfounded') return 'st-unf';
+      return 'st-open';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    // IA Dashboard Tabs
+    function switchIaTab(tab) {
+      ['overview', 'file', 'docket'].forEach(t => {
+        document.getElementById('ia-tab-' + t).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.ia-nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.iaTab === tab);
+      });
+      if (tab === 'file') {
+        document.getElementById('iaCaseId').value = generateCaseId();
+      }
+      if (tab === 'overview') renderRecentCases();
+      if (tab === 'docket') renderDocket();
+    }
+
+    function updateIaKpis() {
+      const active = iaCases.filter(c => c.status === 'Open' || c.status === 'Under Investigation').length;
+      const pending = iaCases.filter(c => c.status === 'Pending Review').length;
+      const closed = iaCases.filter(c => c.status.startsWith('Closed')).length;
+      const high = iaCases.filter(c => c.severity === 'High' || c.severity === 'Critical').length;
+
+      document.getElementById('kpiActive').textContent = active;
+      document.getElementById('kpiPending').textContent = pending;
+      document.getElementById('kpiClosed').textContent = closed;
+      document.getElementById('kpiHigh').textContent = high;
+      document.getElementById('iaSidebarCount').textContent = iaCases.length;
+    }
+
+    function renderRecentCases() {
+      const el = document.getElementById('iaRecentList');
+      if (!iaCases.length) {
+        el.innerHTML = '<p style="color:var(--text-muted); font-size:13px;">No cases filed yet.</p>';
+        return;
+      }
+      el.innerHTML = iaCases.slice(0, 4).map(c => `
+        <div class="recent-item" onclick="openCaseDetail('${c.id}')">
+          <div>
+            <span class="mono-gold">${c.id}</span>
+            <div style="font-weight:700; color:#fff; margin-top:2px;">${escapeHtml(c.accused)}</div>
+            <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(c.department)} &bull; ${escapeHtml(c.category)}</div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="pill ${severityClass(c.severity)}">${c.severity}</span>
+            <span class="pill ${statusClass(c.status)}">${c.status}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderDocket() {
+      const query = document.getElementById('iaSearchInput').value.toLowerCase();
+      const filter = document.getElementById('iaStatusFilter').value;
+      const tbody = document.getElementById('iaDocketBody');
+
+      const list = iaCases.filter(c => {
+        const matchSt = filter === 'ALL' || c.status === filter;
+        const matchQ =
+          c.id.toLowerCase().includes(query) ||
+          c.accused.toLowerCase().includes(query) ||
+          c.department.toLowerCase().includes(query) ||
+          c.category.toLowerCase().includes(query);
+        return matchSt && matchQ;
+      });
+
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:28px;">No matching cases found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = list.map(c => `
+        <tr onclick="openCaseDetail('${c.id}')">
+          <td class="mono-gold">${c.id}</td>
+          <td style="font-weight:700; color:#fff;">${escapeHtml(c.accused)}</td>
+          <td>${escapeHtml(c.department)}</td>
+          <td>${escapeHtml(c.category)}</td>
+          <td><span class="pill ${severityClass(c.severity)}">${c.severity}</span></td>
+          <td><span class="pill ${statusClass(c.status)}">${c.status}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function resetIaForm() {
+      document.getElementById('iaCaseForm').reset();
+      document.getElementById('iaCaseId').value = generateCaseId();
+    }
+
+    function handleIaSubmit(e) {
+      e.preventDefault();
+      const newCase = {
+        id: document.getElementById('iaCaseId').value,
+        complainant: document.getElementById('iaComplainant').value.trim(),
+        accused: document.getElementById('iaAccused').value.trim(),
+        department: document.getElementById('iaDepartment').value,
+        category: document.getElementById('iaCategory').value,
+        severity: document.getElementById('iaSeverity').value,
+        action: document.getElementById('iaAction').value,
+        evidence: document.getElementById('iaEvidence').value.trim() || 'None provided',
+        summary: document.getElementById('iaSummary').value.trim(),
+        status: 'Open',
+        notes: [
+          { time: new Date().toLocaleString(), text: 'Case formally opened and added to the IA docket.' }
+        ]
+      };
+      iaCases.unshift(newCase);
+      saveIaCases();
+      resetIaForm();
+      showToast('Case ' + newCase.id + ' filed successfully!');
+      switchIaTab('docket');
+    }
+
+    function openCaseDetail(id) {
+      const c = iaCases.find(x => x.id === id);
+      if (!c) return;
+      activeCaseId = id;
+
+      document.getElementById('dCaseId').textContent = c.id;
+      const sevEl = document.getElementById('dSeverity');
+      sevEl.textContent = c.severity;
+      sevEl.className = 'pill ' + severityClass(c.severity);
+
+      const stEl = document.getElementById('dStatusPill');
+      stEl.textContent = c.status;
+      stEl.className = 'pill ' + statusClass(c.status);
+
+      document.getElementById('dAccused').textContent = c.accused;
+      document.getElementById('dDepartment').textContent = c.department;
+      document.getElementById('dComplainant').textContent = c.complainant;
+      document.getElementById('dCategory').textContent = c.category;
+      document.getElementById('dAction').textContent = c.action;
+      document.getElementById('dEvidence').textContent = c.evidence;
+      document.getElementById('dSummary').textContent = c.summary;
+      document.getElementById('dStatusSelect').value = c.status;
+
+      renderCaseNotes(c);
+      openModal('iaDetailModal');
+    }
+
+    function renderCaseNotes(c) {
+      const list = document.getElementById('dNotesList');
+      list.innerHTML = (c.notes || []).map(n => `
+        <div class="note-item">
+          <span>${escapeHtml(n.time)}</span>
+          ${escapeHtml(n.text)}
+        </div>
+      `).join('');
+    }
+
+    function updateIaCaseStatus() {
+      const c = iaCases.find(x => x.id === activeCaseId);
+      if (!c) return;
+      const next = document.getElementById('dStatusSelect').value;
+      c.status = next;
+      c.notes.push({ time: new Date().toLocaleString(), text: 'Status updated to: ' + next });
+      saveIaCases();
+
+      const stEl = document.getElementById('dStatusPill');
+      stEl.textContent = next;
+      stEl.className = 'pill ' + statusClass(next);
+      renderCaseNotes(c);
+      renderDocket();
+      renderRecentCases();
+      showToast('Status updated to ' + next);
+    }
+
+    function addIaNote() {
+      const input = document.getElementById('dNewNote');
+      const text = input.value.trim();
+      if (!text) return;
+      const c = iaCases.find(x => x.id === activeCaseId);
+      if (!c) return;
+      c.notes.push({ time: new Date().toLocaleString(), text });
+      input.value = '';
+      saveIaCases();
+      renderCaseNotes(c);
+      showToast('Investigative note added.');
+    }
+
+    function deleteIaCase() {
+      if (!activeCaseId) return;
+      iaCases = iaCases.filter(x => x.id !== activeCaseId);
+      saveIaCases();
+      closeModal('iaDetailModal');
+      renderDocket();
+      renderRecentCases();
+      showToast('Case deleted from docket.');
+    }
+
+    function copyDiscordSummary() {
+      const c = iaCases.find(x => x.id === activeCaseId);
+      if (!c) return;
+      const text = [
+        '**RICHMOND METROPOLITAN — INTERNAL AFFAIRS CASE REPORT**',
+        `**Case ID:** \`${c.id}\``,
+        `**Status:** ${c.status} | **Severity:** ${c.severity}`,
+        `**Accused:** ${c.accused} (${c.department})`,
+        `**Complainant:** ${c.complainant}`,
+        `**Allegation:** ${c.category}`,
+        `**Recommended Action:** ${c.action}`,
+        `**Evidence:** ${c.evidence}`,
+        `**Summary:** ${c.summary}`
+      ].join('\n');
+      copyText(text, 'Discord summary copied to clipboard!');
+    }
+
+    function copyEmbedJson() {
+      const c = iaCases.find(x => x.id === activeCaseId);
+      if (!c) return;
+      const payload = {
+        embeds: [
+          {
+            title: `Internal Affairs Case — ${c.id}`,
+            color: c.severity === 'Critical' ? 15680580 : c.severity === 'High' ? 16096779 : 13938487,
+            fields: [
+              { name: 'Accused', value: c.accused, inline: true },
+              { name: 'Department', value: c.department, inline: true },
+              { name: 'Status', value: c.status, inline: true },
+              { name: 'Allegation', value: c.category, inline: true },
+              { name: 'Severity', value: c.severity, inline: true },
+              { name: 'Recommended Action', value: c.action, inline: true },
+              { name: 'Complainant', value: c.complainant, inline: false },
+              { name: 'Evidence', value: c.evidence, inline: false },
+              { name: 'Summary', value: c.summary, inline: false }
+            ],
+            footer: { text: 'Richmond Metropolitan • Office of Professional Standards' },
+            timestamp: new Date().toISOString()
+          }
+        ]
+      };
+      copyText(JSON.stringify(payload, null, 2), 'Discohook Embed JSON copied!');
+    }
+
+    // Init
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('iaCurrentDate').textContent = new Date().toLocaleDateString('en-US', {
+        weekday: 'short', month: 'short', day: 'numeric', year: 'numeric'
+      });
+      loadIaCases();
+      updateIaKpis();
+      renderRecentCases();
+    });
   </script>
 </body>
 </html>
